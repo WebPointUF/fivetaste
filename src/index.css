@@ -36,20 +36,6 @@ body {
   display: none;
 }
 
-/* The one orchestrated moment: the pizza spins into place on load. */
-@keyframes pizza-in {
-  from {
-    transform: rotate(-200deg) scale(0.85);
-    opacity: 0;
-  }
-  to {
-    transform: rotate(0) scale(1);
-    opacity: 1;
-  }
-}
-.pizza-in {
-  animation: pizza-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
 
 @keyframes sheet-in {
   from {
@@ -81,7 +67,6 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .pizza-in,
   .sheet-in,
   .pop-in {
     animation: none;
@@ -96,5 +81,6 @@ body {
     radial-gradient(circle at 78% 22%, rgba(244, 162, 97, 0.28) 0, transparent 7%),
     radial-gradient(circle at 62% 40%, rgba(230, 57, 70, 0.18) 0, transparent 8%),
     radial-gradient(circle at 90% 55%, rgba(244, 162, 97, 0.22) 0, transparent 6%),
+    radial-gradient(ellipse 70% 45% at 50% 105%, rgba(230, 57, 70, 0.28) 0, transparent 70%),
     radial-gradient(ellipse at 50% 20%, #3a2a22 0, #17171a 75%);
 }

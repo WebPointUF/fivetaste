@@ -1,46 +1,8 @@
 import { Bike, Star } from "lucide-react";
 
-/** Pizza cut into five slices, one per taste. */
-const SLICES = [
-  { fill: "#E63946", label: "Tomat" },
-  { fill: "#F4A261", label: "Ost" },
-  { fill: "#C9B38A", label: "Skinka" },
-  { fill: "#7A8F5A", label: "Svamp" },
-  { fill: "#F2D8C4", label: "Räkor" },
-];
-
-function polar(cx: number, cy: number, r: number, deg: number) {
-  const a = ((deg - 90) * Math.PI) / 180;
-  return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as const;
-}
-
-function Pizza() {
-  const step = 360 / SLICES.length;
-  return (
-    <svg viewBox="0 0 400 400" aria-hidden className="pizza-in w-full">
-      <circle cx="200" cy="200" r="190" fill="#8A5A2B" />
-      <circle cx="200" cy="200" r="190" fill="none" stroke="#F4A261" strokeWidth="3" opacity=".6" />
-      {SLICES.map((s, i) => {
-        const [x1, y1] = polar(200, 200, 168, i * step + 2);
-        const [x2, y2] = polar(200, 200, 168, (i + 1) * step - 2);
-        return (
-          <g key={s.label}>
-            <path d={`M200 200 L${x1} ${y1} A168 168 0 0 1 ${x2} ${y2} Z`} fill={s.fill} />
-          </g>
-        );
-      })}
-      <circle cx="200" cy="200" r="14" fill="#17171A" />
-    </svg>
-  );
-}
-
 export default function Hero() {
   return (
     <section id="top" className="hero relative isolate overflow-hidden">
-      {/* Pizza, cropped at the bottom edge and dimmed behind the text */}
-      <div className="pointer-events-none absolute -bottom-[30%] left-1/2 -z-10 w-[min(120vw,760px)] -translate-x-1/2 opacity-45">
-        <Pizza />
-      </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/45 to-ink" />
 
       <div className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-3xl flex-col items-center justify-center px-4 py-16 text-center md:min-h-[640px]">
