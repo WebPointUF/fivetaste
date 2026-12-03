@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { menu } from "./data/menu";
+import { matchesQuery } from "./lib/search";
 import { useCart } from "./hooks/useCart";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -16,14 +17,14 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
-  const q = query.trim().toLowerCase();
+  const q = query.trim();
   const visible = useMemo(
     () =>
       menu
         .map((c) => ({
           ...c,
           items: q
-            ? c.items.filter((i) => `${i.name} ${i.description}`.toLowerCase().includes(q))
+            ? c.items.filter((i) => matchesQuery(i, q))
             : c.items,
         }))
         .filter((c) => c.items.length > 0),
