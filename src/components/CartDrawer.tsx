@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Bike, Minus, Plus, Store, X } from "lucide-react";
 import type { Cart } from "../hooks/useCart";
 import { kr } from "../lib/format";
+import FoodoraLink from "./FoodoraLink";
 
 interface Props {
   open: boolean;
@@ -133,6 +134,7 @@ export default function CartDrawer({ open, cart, onClose, onCheckout }: Props) {
           >
             Till kassan
           </button>
+          <FoodoraLink className="mt-3 w-full" />
         </div>
       </aside>
     </div>

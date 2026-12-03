@@ -1,4 +1,5 @@
 import { Bike, Star } from "lucide-react";
+import FoodoraLink from "./FoodoraLink";
 
 export default function Hero() {
   return (
@@ -38,6 +39,7 @@ export default function Hero() {
             Se menyn
           </a>
         </div>
+        <FoodoraLink className="mt-5" />
       </div>
     </section>
   );
