@@ -9,6 +9,7 @@
   --color-paper: #f5f3ee;
   --color-muted: #a8a6a0;
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif-display: "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
 
@@ -85,4 +86,15 @@ body {
   .pop-in {
     animation: none;
   }
+}
+
+/* Hero: warm restaurant bokeh; a real photo at public/hero.jpg sits on top when present. */
+.hero {
+  background:
+    url("/hero.jpg") center / cover no-repeat,
+    radial-gradient(circle at 18% 30%, rgba(244, 162, 97, 0.35) 0, transparent 9%),
+    radial-gradient(circle at 78% 22%, rgba(244, 162, 97, 0.28) 0, transparent 7%),
+    radial-gradient(circle at 62% 40%, rgba(230, 57, 70, 0.18) 0, transparent 8%),
+    radial-gradient(circle at 90% 55%, rgba(244, 162, 97, 0.22) 0, transparent 6%),
+    radial-gradient(ellipse at 50% 20%, #3a2a22 0, #17171a 75%);
 }
