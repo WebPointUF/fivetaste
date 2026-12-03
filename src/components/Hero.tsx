@@ -3,7 +3,7 @@ import { Bike, Star } from "lucide-react";
 export default function Hero() {
   return (
     <section id="top" className="hero relative isolate overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/45 to-ink" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/75 via-ink/55 to-ink" />
 
       <div className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-3xl flex-col items-center justify-center px-4 py-16 text-center md:min-h-[640px]">
         <p className="text-sm tracking-[0.3em] text-paper/80">Välkommen till</p>
